@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install fast-flights
+      - run: pip install fast-flights typing_extensions
       - run: python collect.py > run.log 2>&1 || true
       - name: Commit prices
         run: |
