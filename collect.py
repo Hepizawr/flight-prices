@@ -26,8 +26,7 @@ def rid(r):
 
 def link(r):
     q = f"Flights from {r['from']} to {r['to']} on {r['date']}"
-    if r.get("return"):
-        q += f" through {r['return']}"
+    q += f" through {r['return']}" if r.get("return") else " one way"
     return "https://www.google.com/travel/flights?q=" + q.replace(" ", "%20") + f"&curr={cur}"
 
 
@@ -74,7 +73,11 @@ def ryanair(r):
         return None
     f = min(fares, key=lambda x: (x.get("summary") or {}).get("price", {}).get("value", 1e9) if r.get("return") else x["outbound"]["price"]["value"])
     price = f["summary"]["price"]["value"] if r.get("return") else f["outbound"]["price"]["value"]
-    return {"price": round(price), "airline": "Ryanair", "stops": 0, "dep": f["outbound"]["departureDate"].replace("T", " ")[:16]}
+    page = "https://www.ryanair.com/gb/en/trip/flights/select?adults=1&teens=0&children=0&infants=0&originIata=%s&destinationIata=%s&dateOut=%s&isReturn=%s" % (
+        r["from"], r["to"], r["date"], "true" if r.get("return") else "false")
+    if r.get("return"):
+        page += "&dateIn=" + r["return"]
+    return {"price": round(price), "airline": "Ryanair", "stops": 0, "dep": f["outbound"]["departureDate"].replace("T", " ")[:16], "link": page}
 
 
 def cheapest(r):
