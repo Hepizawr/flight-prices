@@ -30,18 +30,33 @@ def link(r):
     return "https://www.google.com/travel/flights?q=" + q.replace(" ", "%20") + f"&curr={cur}"
 
 
+CODES = {"wizz air": "W6", "ryanair": "FR"}
+AIR = [CODES[a] for a in ALLOWED if a in CODES]  # asked of Google itself, so its hidden cheap fares show up
+
+
 def allowed(names):
     return not ALLOWED or all(any(a in n.lower() for a in ALLOWED) for n in names)
 
 
 def google(r):
-    legs = [FlightQuery(date=r["date"], from_airport=r["from"], to_airport=r["to"])]
+    legs = [FlightQuery(date=r["date"], from_airport=r["from"], to_airport=r["to"], airlines=AIR or None)]
     trip = "one-way"
     if r.get("return"):
-        legs.append(FlightQuery(date=r["return"], from_airport=r["to"], to_airport=r["from"]))
+        legs.append(FlightQuery(date=r["return"], from_airport=r["to"], to_airport=r["from"], airlines=AIR or None))
         trip = "round-trip"
     q = create_query(flights=legs, trip=trip, seat="economy", passengers=Passengers(adults=1), currency=cur, language="en-US")
-    found = [f for f in get_flights(q) if allowed(f.airlines)]
+    res = None
+    for attempt in range(3):  # Google sometimes answers "not found" by mistake
+        try:
+            res = get_flights(q)
+            break
+        except Exception as e:
+            if attempt == 2:
+                if type(e).__name__ == "FlightsNotFound":
+                    return None
+                raise
+            time.sleep(4)
+    found = [f for f in res if allowed(f.airlines)]
     if not found:
         return None
     best = min(found, key=lambda f: f.price)
