@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T23:12:05Z",
+ "at": "2026-12-14T23:17:53Z",
  "cur": "EUR",
  "routes": [
   {
@@ -9,10 +9,10 @@
    "date": "2026-12-27",
    "ret": "",
    "link": "https://www.google.com/travel/flights?q=Flights%20from%20BUD%20to%20TIA%20on%202026-12-27&curr=EUR",
-   "price": 310,
-   "airline": "Eurowings",
-   "stops": 1,
-   "dep": "2026-12-27 20:10",
+   "price": null,
+   "airline": "",
+   "stops": 0,
+   "dep": "",
    "ok": true
   },
   {
@@ -22,10 +22,10 @@
    "date": "2026-12-28",
    "ret": "",
    "link": "https://www.google.com/travel/flights?q=Flights%20from%20BUD%20to%20TIA%20on%202026-12-28&curr=EUR",
-   "price": 109,
-   "airline": "Air Serbia",
-   "stops": 1,
-   "dep": "2026-12-28 11:25",
+   "price": 121,
+   "airline": "Ryanair",
+   "stops": 0,
+   "dep": "2026-12-28 20:00",
    "ok": true
   }
  ],

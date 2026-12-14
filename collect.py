@@ -1,7 +1,9 @@
-"""Collect the cheapest Google Flights fare for each route in routes.json -> prices.json."""
+"""Collect the cheapest fare (Google Flights + Ryanair) for each route in routes.json -> prices.json."""
 import json
 import sys
 import time
+import urllib.parse
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -10,6 +12,7 @@ from fast_flights import FlightQuery, Passengers, create_query, get_flights
 ROOT = Path(__file__).parent
 cfg = json.loads((ROOT / "routes.json").read_text(encoding="utf-8"))
 cur = cfg.get("currency", "EUR")
+ALLOWED = [a.lower() for a in cfg.get("airlines", [])]  # empty = any airline
 old = {}
 try:
     old = {r["id"]: r for r in json.loads((ROOT / "prices.json").read_text(encoding="utf-8")).get("routes", [])}
@@ -28,15 +31,22 @@ def link(r):
     return "https://www.google.com/travel/flights?q=" + q.replace(" ", "%20") + f"&curr={cur}"
 
 
-def cheapest(r):
+def allowed(names):
+    return not ALLOWED or all(any(a in n.lower() for a in ALLOWED) for n in names)
+
+
+def google(r):
     legs = [FlightQuery(date=r["date"], from_airport=r["from"], to_airport=r["to"])]
     trip = "one-way"
     if r.get("return"):
         legs.append(FlightQuery(date=r["return"], from_airport=r["to"], to_airport=r["from"]))
         trip = "round-trip"
     q = create_query(flights=legs, trip=trip, seat="economy", passengers=Passengers(adults=1), currency=cur, language="en-US")
-    best = min(get_flights(q), key=lambda f: f.price)
-    first, last = best.flights[0], best.flights[-1]
+    found = [f for f in get_flights(q) if allowed(f.airlines)]
+    if not found:
+        return None
+    best = min(found, key=lambda f: f.price)
+    first = best.flights[0]
     d, t = first.departure.date, first.departure.time
     return {
         "price": best.price,
@@ -44,6 +54,44 @@ def cheapest(r):
         "stops": len(best.flights) - 1,
         "dep": "%04d-%02d-%02d %02d:%02d" % (d[0], d[1], d[2], t[0], t[1] if len(t) > 1 else 0),
     }
+
+
+def ryanair(r):
+    """Ryanair is not on Google Flights, so ask its public fare finder."""
+    if ALLOWED and not any("ryanair" in a for a in ALLOWED):
+        return None
+    p = {"departureAirportIataCode": r["from"], "arrivalAirportIataCode": r["to"], "currency": cur,
+         "outboundDepartureDateFrom": r["date"], "outboundDepartureDateTo": r["date"]}
+    if r.get("return"):
+        kind = "roundTripFares"
+        p.update({"inboundDepartureDateFrom": r["return"], "inboundDepartureDateTo": r["return"]})
+    else:
+        kind = "oneWayFares"
+    url = "https://services-api.ryanair.com/farfnd/v4/%s?%s" % (kind, urllib.parse.urlencode(p))
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    fares = json.load(urllib.request.urlopen(req, timeout=25)).get("fares", [])
+    if not fares:
+        return None
+    f = min(fares, key=lambda x: (x.get("summary") or {}).get("price", {}).get("value", 1e9) if r.get("return") else x["outbound"]["price"]["value"])
+    price = f["summary"]["price"]["value"] if r.get("return") else f["outbound"]["price"]["value"]
+    return {"price": round(price), "airline": "Ryanair", "stops": 0, "dep": f["outbound"]["departureDate"].replace("T", " ")[:16]}
+
+
+def cheapest(r):
+    got, err = [], None
+    for fn in (google, ryanair):
+        try:
+            x = fn(r)
+            if x:
+                got.append(x)
+        except Exception as e:
+            err = e
+            print("source", fn.__name__, "failed", type(e).__name__, str(e)[:100], file=sys.stderr)
+    if got:
+        return min(got, key=lambda x: x["price"])
+    if err:
+        raise err
+    return {"price": None, "airline": "", "stops": 0, "dep": ""}
 
 
 out, failed, errs = [], 0, []

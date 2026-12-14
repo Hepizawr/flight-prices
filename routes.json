@@ -1,7 +1,19 @@
 {
   "currency": "EUR",
   "routes": [
-    { "from": "BUD", "to": "TIA", "date": "2026-12-27" },
-    { "from": "BUD", "to": "TIA", "date": "2026-12-28" }
+    {
+      "from": "BUD",
+      "to": "TIA",
+      "date": "2026-12-27"
+    },
+    {
+      "from": "BUD",
+      "to": "TIA",
+      "date": "2026-12-28"
+    }
+  ],
+  "airlines": [
+    "Wizz Air",
+    "Ryanair"
   ]
 }
