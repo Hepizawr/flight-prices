@@ -4,7 +4,7 @@ on:
     - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
-    paths: ["routes.json"]
+    paths: ["routes.json", "collect.py"]
 permissions:
   contents: write
 jobs:
@@ -16,11 +16,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install fast-flights
-      - run: python collect.py
+      - run: python collect.py > run.log 2>&1 || true
       - name: Commit prices
         run: |
           git config user.name "flight-bot"
           git config user.email "flight-bot@users.noreply.github.com"
-          git add prices.json
+          git add prices.json run.log
           git diff --cached --quiet || git commit -m "Update prices"
           git push

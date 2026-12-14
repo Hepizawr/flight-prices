@@ -46,7 +46,7 @@ def cheapest(r):
     }
 
 
-out, failed = [], 0
+out, failed, errs = [], 0, []
 for r in cfg["routes"][:12]:
     item = {"id": rid(r), "from": r["from"], "to": r["to"], "date": r["date"], "ret": r.get("return", ""), "link": link(r)}
     try:
@@ -61,6 +61,7 @@ for r in cfg["routes"][:12]:
         item["ok"] = True
     except Exception as e:  # keep the last good price, mark it stale
         failed += 1
+        errs.append(item["id"] + ": " + type(e).__name__ + " " + str(e)[:160])
         print("failed", item["id"], type(e).__name__, file=sys.stderr)
         item.update({k: old[item["id"]][k] for k in ("price", "airline", "stops", "dep") if item["id"] in old and k in old[item["id"]]})
         item["ok"] = False
@@ -68,7 +69,8 @@ for r in cfg["routes"][:12]:
     time.sleep(3)
 
 (ROOT / "prices.json").write_text(
-    json.dumps({"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "cur": cur, "routes": out}, ensure_ascii=False, indent=1) + "\n",
+    json.dumps({"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "cur": cur, "routes": out, "errors": errs}, ensure_ascii=False, indent=1) + "\n",
     encoding="utf-8",
 )
 print("done, failed:", failed)
+sys.exit(0)
