@@ -1,6 +1,1 @@
-source google failed FlightsNotFound no flights found; received error
-source google failed FlightsNotFound no flights found; received error
-source google failed AttributeError 'NoneType' object has no attribute 'text'
-failed BUD-TIA-2026-12-27 AttributeError
-source google failed FlightsNotFound no flights found; received error
-done, failed: 1
+done, failed: 0
