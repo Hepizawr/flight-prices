@@ -74,3 +74,4 @@ for r in cfg["routes"][:12]:
 )
 print("done, failed:", failed)
 sys.exit(0)
+# trigger run
