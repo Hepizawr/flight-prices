@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/runner/work/flight-prices/flight-prices/collect.py", line 8, in <module>
+    from fast_flights import FlightQuery, Passengers, create_query, get_flights
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fast_flights/__init__.py", line 7, in <module>
+    from . import integrations
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fast_flights/integrations/__init__.py", line 3, in <module>
+    from .base import DataSourceIntegration, FetchIntegration
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fast_flights/integrations/base.py", line 7, in <module>
+    from ..querying import Query
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fast_flights/querying.py", line 7, in <module>
+    from typing_extensions import override
+ModuleNotFoundError: No module named 'typing_extensions'
