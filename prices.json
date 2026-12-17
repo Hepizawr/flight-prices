@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T19:21:58Z",
+ "at": "2026-12-17T23:04:19Z",
  "cur": "EUR",
  "routes": [
   {
@@ -30,6 +30,6 @@
   }
  ],
  "errors": [
-  "BUD-TIA-2026-12-27: AttributeError 'NoneType' object has no attribute 'text'"
+  "BUD-TIA-2026-12-27: IndexError list index out of range"
  ]
 }
