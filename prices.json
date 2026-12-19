@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T04:59:51Z",
+ "at": "2026-12-19T10:43:23Z",
  "cur": "EUR",
  "routes": [
   {
@@ -13,7 +13,7 @@
    "airline": "",
    "stops": 0,
    "dep": "",
-   "ok": true
+   "ok": false
   },
   {
    "id": "BUD-TIA-2026-12-28",
@@ -29,5 +29,7 @@
    "ok": true
   }
  ],
- "errors": []
+ "errors": [
+  "BUD-TIA-2026-12-27: IndexError list index out of range"
+ ]
 }
