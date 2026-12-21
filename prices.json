@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T22:19:23Z",
+ "at": "2026-12-21T01:33:31Z",
  "cur": "EUR",
  "routes": [
   {
@@ -13,7 +13,7 @@
    "airline": "Wizz Air",
    "stops": 0,
    "dep": "2026-12-27 10:40",
-   "ok": true
+   "ok": false
   },
   {
    "id": "BUD-TIA-2026-12-28",
@@ -29,5 +29,7 @@
    "ok": true
   }
  ],
- "errors": []
+ "errors": [
+  "BUD-TIA-2026-12-27: IndexError list index out of range"
+ ]
 }
