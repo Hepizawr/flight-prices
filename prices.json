@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T14:58:06Z",
+ "at": "2026-12-22T20:49:55Z",
  "cur": "EUR",
  "routes": [
   {
@@ -9,11 +9,11 @@
    "date": "2026-12-27",
    "ret": "",
    "link": "https://www.google.com/travel/flights?q=Flights%20from%20BUD%20to%20TIA%20on%202026-12-27%20one%20way&curr=EUR",
-   "price": 74,
-   "airline": "Wizz Air",
+   "price": null,
+   "airline": "",
    "stops": 0,
-   "dep": "2026-12-27 10:40",
-   "ok": false
+   "dep": "",
+   "ok": true
   },
   {
    "id": "BUD-TIA-2026-12-28",
@@ -29,7 +29,5 @@
    "ok": true
   }
  ],
- "errors": [
-  "BUD-TIA-2026-12-27: AttributeError 'NoneType' object has no attribute 'text'"
- ]
+ "errors": []
 }
