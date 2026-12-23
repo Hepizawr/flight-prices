@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T20:49:55Z",
+ "at": "2026-12-23T01:18:46Z",
  "cur": "EUR",
  "routes": [
   {
@@ -13,7 +13,7 @@
    "airline": "",
    "stops": 0,
    "dep": "",
-   "ok": true
+   "ok": false
   },
   {
    "id": "BUD-TIA-2026-12-28",
@@ -29,5 +29,7 @@
    "ok": true
   }
  ],
- "errors": []
+ "errors": [
+  "BUD-TIA-2026-12-27: AttributeError 'NoneType' object has no attribute 'text'"
+ ]
 }
