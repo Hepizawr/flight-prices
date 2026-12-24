@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T01:53:10Z",
+ "at": "2026-12-24T08:45:56Z",
  "cur": "EUR",
  "routes": [
   {
@@ -9,11 +9,11 @@
    "date": "2026-12-27",
    "ret": "",
    "link": "https://www.google.com/travel/flights?q=Flights%20from%20BUD%20to%20TIA%20on%202026-12-27%20one%20way&curr=EUR",
-   "price": null,
-   "airline": "",
+   "price": 127,
+   "airline": "Wizz Air",
    "stops": 0,
-   "dep": "",
-   "ok": false
+   "dep": "2026-12-27 10:40",
+   "ok": true
   },
   {
    "id": "BUD-TIA-2026-12-28",
@@ -29,7 +29,5 @@
    "ok": true
   }
  ],
- "errors": [
-  "BUD-TIA-2026-12-27: IndexError list index out of range"
- ]
+ "errors": []
 }
