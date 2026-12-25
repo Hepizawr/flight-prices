@@ -1,6 +1,6 @@
 source google failed IndexError list index out of range
 source google failed IndexError list index out of range
-source google failed AttributeError 'NoneType' object has no attribute 'text'
-failed BUD-TIA-2026-12-27 AttributeError
+source google failed IndexError list index out of range
+failed BUD-TIA-2026-12-27 IndexError
 source google failed IndexError list index out of range
 done, failed: 1
