@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T20:13:28Z",
+ "at": "2027-01-01T01:39:16Z",
  "cur": "EUR",
  "routes": [
   {
@@ -22,14 +22,12 @@
    "date": "2026-12-28",
    "ret": "",
    "link": "https://www.google.com/travel/flights?q=Flights%20from%20BUD%20to%20TIA%20on%202026-12-28%20one%20way&curr=EUR",
-   "price": 175,
-   "airline": "Ryanair",
+   "price": null,
+   "airline": "",
    "stops": 0,
-   "dep": "2026-12-28 20:00",
-   "ok": false
+   "dep": "",
+   "ok": true
   }
  ],
- "errors": [
-  "BUD-TIA-2026-12-28: AttributeError 'NoneType' object has no attribute 'text'"
- ]
+ "errors": []
 }
